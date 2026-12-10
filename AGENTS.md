@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Hosting
+- The site is prerendered (`/` only) and `GITHUB_PAGES_BASE` sets the base path; `.github/workflows/pages.yml` deploys `dist/client` to GitHub Pages. Why: the user hosts it on GitHub Pages under /<repo>/ while Lovable hosting keeps base `/`.
+- Reference public files via `import.meta.env.BASE_URL`, never a hard-coded leading `/`. Why: GitHub Pages serves from a subpath.
